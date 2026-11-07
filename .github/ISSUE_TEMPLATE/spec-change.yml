@@ -1,0 +1,29 @@
+name: Spec change
+description: Propose a change to the mandate object or its invariants.
+labels: ["spec", "discussion"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What can an agent do today that it should not be able to do?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: Field names, types, and the validation rule.
+    validations:
+      required: true
+  - type: textarea
+    id: compat
+    attributes:
+      label: Compatibility
+      description: Does this break existing mandates? Does it need a schema bump?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
