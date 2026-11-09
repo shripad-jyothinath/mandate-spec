@@ -6,6 +6,19 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-22
+
+### Added
+
+- `check_narrowing(parent, child)` for verifiers. It applies the same
+  invariants as `derive_child` to a mandate that was issued elsewhere, which is
+  what a firewall needs when it walks a delegation chain.
+
+### Changed
+
+- `derive_child` now builds the child and runs `check_narrowing`, so issuance
+  and verification share one rule set.
+
 ## [0.1.0] - 2026-12-22
 
 ### Added

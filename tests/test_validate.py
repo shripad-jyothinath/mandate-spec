@@ -3,7 +3,8 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator
 
-from mandate_spec import Approval, check, check_sibling_budget, validate
+from mandate_spec import Approval, check, check_narrowing, check_sibling_budget, validate
+from mandate_spec.model import Delegation
 
 from factories import NOW, make_mandate
 
@@ -91,3 +92,46 @@ def test_sibling_budget_within_parent_is_fine():
         make_mandate("ed25519:agent", "ed25519:b", total=20_000_000, max_uses=2),
     ]
     assert check_sibling_budget(parent, children) == []
+
+
+def test_narrowing_accepts_a_valid_child():
+    from datetime import timedelta
+
+    parent = make_mandate("ed25519:human", "ed25519:agent", total=50_000_000)
+    child = make_mandate(
+        "ed25519:agent",
+        "ed25519:child",
+        total=20_000_000,
+        max_uses=2,
+        expires_at=NOW + timedelta(days=7),
+        delegation=Delegation(parent_id=parent.mandate_id, depth=1),
+        mandate_id="urn:uuid:child",
+    )
+    assert check_narrowing(parent, child) == []
+
+
+def test_narrowing_rejects_a_forged_issuer():
+    from datetime import timedelta
+
+    parent = make_mandate("ed25519:human", "ed25519:agent", total=50_000_000)
+    child = make_mandate(
+        "ed25519:stranger",
+        "ed25519:child",
+        total=20_000_000,
+        expires_at=NOW + timedelta(days=7),
+        delegation=Delegation(parent_id=parent.mandate_id, depth=1),
+        mandate_id="urn:uuid:child",
+    )
+    assert "delegation.issuer" in {i.code for i in check_narrowing(parent, child)}
+
+
+def test_narrowing_rejects_a_wider_child():
+    parent = make_mandate("ed25519:human", "ed25519:agent", total=50_000_000)
+    child = make_mandate(
+        "ed25519:agent",
+        "ed25519:child",
+        total=60_000_000,
+        delegation=Delegation(parent_id=parent.mandate_id, depth=1),
+        mandate_id="urn:uuid:child",
+    )
+    assert "delegation.total" in {i.code for i in check_narrowing(parent, child)}

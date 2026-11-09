@@ -11,7 +11,7 @@ from .keys import (
 )
 from .model import Approval, Delegation, Limits, Mandate, MandateError
 from .money import from_units, to_units
-from .validate import Issue, check, check_sibling_budget, is_active, validate
+from .validate import Issue, check, check_narrowing, check_sibling_budget, is_active, validate
 
 __all__ = [
     "Approval",
@@ -24,6 +24,7 @@ __all__ = [
     "PublicKeyFile",
     "SignedMandate",
     "check",
+    "check_narrowing",
     "check_sibling_budget",
     "derive_child",
     "from_units",
