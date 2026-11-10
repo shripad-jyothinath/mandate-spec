@@ -6,6 +6,7 @@ from .keys import (
     PublicKeyFile,
     SignedMandate,
     generate_keypair,
+    public_from_private,
     sign_mandate,
     verify_mandate,
 )
@@ -30,10 +31,11 @@ __all__ = [
     "from_units",
     "generate_keypair",
     "is_active",
+    "public_from_private",
     "sign_mandate",
     "to_units",
     "validate",
     "verify_mandate",
 ]
 
-__version__ = "0.1.0"
+__version__ = "0.1.2"

@@ -6,6 +6,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-22
+
+### Added
+
+- `public_from_private` is exported, so callers can derive the verification
+  key from a signing key without reaching into `mandate_spec.keys`.
+
 ## [0.1.1] - 2026-12-22
 
 ### Added
