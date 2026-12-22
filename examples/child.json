@@ -1,0 +1,35 @@
+{
+  "mandate": {
+    "schemaVersion": "0.1",
+    "mandateId": "urn:uuid:2fad4072-48df-477e-a7f7-f885bfb669f1",
+    "issuer": "ed25519:9a674a9997018cdb",
+    "subject": "ed25519:796c713bb7466537",
+    "audience": [
+      "0xmerchant-api"
+    ],
+    "asset": "USDC",
+    "network": "base-sepolia",
+    "limits": {
+      "perTx": 2000000,
+      "total": 10000000,
+      "maxUses": 2
+    },
+    "validFrom": "2026-12-02T00:00:00Z",
+    "expiresAt": "2026-12-20T00:00:00Z",
+    "nonce": "27843a71679361b76ef8b421dac13c55",
+    "rails": [
+      "x402",
+      "eip3009"
+    ],
+    "purpose": "worker api credits",
+    "delegation": {
+      "parentId": "urn:uuid:053b9ef9-be52-4814-8271-8012dc426e43",
+      "depth": 1
+    }
+  },
+  "signature": {
+    "alg": "Ed25519",
+    "keyId": "ed25519:9a674a9997018cdb",
+    "value": "7mJhVx1A/ZGfe9esELs7KGIS1tT7hnIvxMCfIYTgN+OUaB22cJVXOMdLTIk2XnhZVGVmUzZJp6FnBuYFmjDACQ=="
+  }
+}

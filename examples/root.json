@@ -1,0 +1,32 @@
+{
+  "mandate": {
+    "schemaVersion": "0.1",
+    "mandateId": "urn:uuid:053b9ef9-be52-4814-8271-8012dc426e43",
+    "issuer": "ed25519:9989de24eda74b3e",
+    "subject": "ed25519:9a674a9997018cdb",
+    "audience": [
+      "0xmerchant-api",
+      "0xmerchant-storage"
+    ],
+    "asset": "USDC",
+    "network": "base-sepolia",
+    "limits": {
+      "perTx": 10000000,
+      "total": 50000000,
+      "maxUses": 5
+    },
+    "validFrom": "2026-12-01T00:00:00Z",
+    "expiresAt": "2027-01-01T00:00:00Z",
+    "nonce": "149810855edeee4078f48ba160561bdb",
+    "rails": [
+      "x402",
+      "eip3009"
+    ],
+    "purpose": "research agent api credits"
+  },
+  "signature": {
+    "alg": "Ed25519",
+    "keyId": "ed25519:9989de24eda74b3e",
+    "value": "X6uLnZR/Gf8pmu6WX23wlmwwi9+QZ67StwkNKXgrKJ1tf7CgQ11mQTgrmpmqtwZKjz54wG8FvGGPzlSmetLdAQ=="
+  }
+}
